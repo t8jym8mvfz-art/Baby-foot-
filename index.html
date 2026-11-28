@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baby-foot</title>
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Baby-foot">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--tx:#1d1d1f;--mu:#6e6e73;--ln:rgba(0,0,0,.1);--gold:#b8923a;--onGold:#fff;--field:#efeff2;--ok:#2f9e5b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--tx:#f5f5f7;--mu:#98989f;--ln:rgba(255,255,255,.12);--gold:#d4af57;--onGold:#000;--field:#2c2c2e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--tx:#f5f5f7;--mu:#98989f;--ln:rgba(255,255,255,.12);--gold:#d4af57;--onGold:#000;--field:#2c2c2e;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bgi,var(--bg)) fixed;background-size:var(--bgs,auto);color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+main{max-width:620px;margin:0 auto;padding:18px 16px 96px}
+h1,h2{font-family:var(--hf,inherit)}h1{font-size:32px;letter-spacing:-.6px;margin:6px 0 2px}
+h2{font-size:20px;letter-spacing:-.3px;margin:26px 0 10px}
+.sub{color:var(--mu);margin:0 0 18px}
+.star{color:var(--gold)}
+.card{background:var(--card);backdrop-filter:var(--blur,none);-webkit-backdrop-filter:var(--blur,none);border-radius:18px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--ln)}
+.row{display:flex;gap:8px;align-items:center}
+input[type=text],input[type=number]{width:100%;font:inherit;color:var(--tx);background:var(--field);border:0;border-radius:12px;padding:12px 14px;outline:none}
+input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font:inherit;border:0;border-radius:12px;padding:12px 18px;background:var(--field);color:var(--tx);cursor:pointer;font-weight:600}
+button.gold{background:var(--btn,var(--gold));color:var(--onGold)}
+button.big{width:100%;padding:15px;font-size:17px;margin-top:6px}
+button:disabled{opacity:.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--field);border-radius:20px;padding:7px 8px 7px 14px;display:flex;gap:6px;align-items:center}
+.chip b{font-weight:500}
+.chip button{padding:0 8px;background:none;color:var(--mu);font-size:18px;line-height:1}
+.seg{display:flex;background:var(--field);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;background:none;padding:9px 6px;border-radius:10px}
+.seg button.on{background:var(--card);color:var(--gold);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+label.t{display:block;color:var(--mu);font-size:13px;margin:14px 0 6px}
+.team{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln)}
+.team:last-child{border:0}.team span{color:var(--mu)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--mu);font-weight:500;text-align:right;padding:4px 3px}th:first-child,td:first-child{text-align:left}
+td{padding:8px 3px;text-align:right;border-top:1px solid var(--ln)}
+td:first-child{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tr.q td:first-child{box-shadow:inset 3px 0 var(--gold);padding-left:8px}
+.m{display:grid;grid-template-columns:1fr 44px 8px 44px 1fr;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--ln);font-size:14px}
+.m .a{text-align:right}.m input{padding:8px 2px;text-align:center}
+.m .w{color:var(--gold);font-weight:700}
+.m .a,.m .b{overflow:hidden;text-overflow:ellipsis}
+.rd{color:var(--mu);font-size:13px;margin:16px 0 4px}
+.champ{text-align:center;padding:26px 16px}.champ .star{font-size:34px}
+.champ h2{margin:6px 0 0;font-size:26px}
+nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--ln);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;justify-content:center;z-index:5}
+nav button{background:none;color:var(--mu);flex:1;max-width:200px;padding:8px 4px;font-size:13px}
+nav button.on{color:var(--gold)}
+.link{background:none;color:var(--mu);padding:8px;font-weight:500;font-size:14px}
+.hint{color:var(--mu);font-size:13px;margin:8px 0 0}
+:root[data-style="serre"]{--bg:#e9eee4;--bgi:linear-gradient(160deg,#dbe6d6,#f3eee2 55%,#e3dccb);--card:rgba(255,255,255,.5);--tx:#25301f;--mu:#667360;--ln:rgba(255,255,255,.7);--gold:#5f7a4f;--onGold:#fff;--field:rgba(255,255,255,.55);--blur:blur(18px) saturate(1.3);--hf:"Iowan Old Style","Palatino Linotype",Georgia,serif;color-scheme:light}
+:root[data-style="verre"]{--bg:#0b0f1a;--bgi:linear-gradient(160deg,#0a0e1a,#16213a 60%,#0e1a2a);--card:rgba(255,255,255,.07);--tx:#eef3ff;--mu:#9aa7bf;--ln:rgba(255,255,255,.14);--gold:#8fd3ff;--onGold:#04121f;--field:rgba(255,255,255,.1);--blur:blur(20px);color-scheme:dark}
+:root[data-style="cosmique"]{--bg:#10062a;--bgi:radial-gradient(circle at 20% 0%,#4a1a8f,transparent 55%),radial-gradient(circle at 90% 90%,#1e3a8a,transparent 50%),#10062a;--card:rgba(255,255,255,.08);--tx:#f3ecff;--mu:#b2a3d6;--ln:rgba(255,255,255,.14);--gold:#b388ff;--onGold:#12062b;--field:rgba(255,255,255,.1);--blur:blur(16px);color-scheme:dark}
+:root[data-style="nuit"]{--bg:#070d26;--bgi:radial-gradient(circle at 86% 9%,#ffe9a8 0 16px,rgba(255,233,168,.25) 17px 30px,transparent 31px),radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 8%,#fff,transparent),radial-gradient(2px 2px at 64% 26%,#fff,transparent),radial-gradient(1.5px 1.5px at 24% 48%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 58%,#fff,transparent),radial-gradient(2px 2px at 50% 74%,#fff,transparent),linear-gradient(180deg,#070d26,#14214f 70%,#1d2f63);--card:rgba(18,28,70,.62);--tx:#f2f1ff;--mu:#a3acd6;--ln:rgba(255,255,255,.14);--gold:#ffd36b;--onGold:#1a1300;--field:rgba(255,255,255,.1);--blur:blur(10px);color-scheme:dark}
+:root[data-style="aurora"]{--bg:#1a1442;--bgi:linear-gradient(120deg,#1a1442,#2a2b8f,#0f5a9e,#3b1d8f);--bgs:300% 300%;--card:rgba(255,255,255,.1);--tx:#f4f2ff;--mu:#b8b5e6;--ln:rgba(255,255,255,.16);--gold:#8c7cff;--btn:linear-gradient(135deg,#7c6cff,#35c2ff);--onGold:#fff;--field:rgba(255,255,255,.12);--blur:blur(14px);color-scheme:dark}
+:root[data-style="aurora"] body{animation:dr 24s ease infinite}
+@keyframes dr{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+@media (prefers-reduced-motion:reduce){:root[data-style="aurora"] body{animation:none}}
+:root[data-style="noiror"]{--bg:#000;--bgi:linear-gradient(180deg,#0b0b0b,#000);--card:#121212;--tx:#f5f0e1;--mu:#9a927c;--ln:rgba(212,175,87,.28);--gold:#d4af57;--onGold:#000;--field:#1d1d1d;color-scheme:dark}
+.sty{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:10px;padding:12px 14px;background:var(--card);border:1.5px solid var(--ln);border-radius:16px;color:var(--tx)}
+.sty.on{border-color:var(--gold)}.sty i{width:46px;height:46px;border-radius:12px;flex:none;border:1px solid var(--ln)}
+.sty b{display:block}.sty span{color:var(--mu);font-weight:400;font-size:13px}
+.sw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sw button{width:36px;height:36px;border-radius:50%;padding:0;border:2px solid var(--ln)}
+.sw input{width:44px;height:36px;border:0;background:none;padding:0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const KEY="babyfoot-hugo";
+let S={tab:0,players:[],size:2,pools:2,teams:[],groups:[],matches:[],ko:null,koSeeds:[],style:"apple",accent:null};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tn=i=>S.teams[i].join(" & ");
+const num=v=>v===""||v==null||isNaN(v)?null:+v;
+
+function addPlayer(){const el=document.getElementById("nm");const v=el.value.trim();if(!v)return;
+ if(S.players.some(p=>p.toLowerCase()===v.toLowerCase())){el.select();return}
+ S.players.push(v);save();render();document.getElementById("nm").focus()}
+function delPlayer(i){S.players.splice(i,1);save();render()}
+function setSize(n){S.size=n;save();render()}
+function setPools(n){S.pools=n;save();render()}
+
+function draw(){
+ const p=shuffle(S.players),sz=S.size,teams=[];
+ for(let i=0;i<p.length;i+=sz)teams.push(p.slice(i,i+sz));
+ if(teams.length>1&&teams[teams.length-1].length<sz){const x=teams.pop();teams[teams.length-1].push(...x)}
+ S.teams=teams;
+ const n=Math.min(S.pools,Math.max(1,Math.floor(teams.length/2)));
+ S.pools=n;S.groups=Array.from({length:n},()=>[]);
+ shuffle(teams.map((_,i)=>i)).forEach((t,i)=>S.groups[i%n].push(t));
+ S.matches=[];
+ S.groups.forEach((g,gi)=>{for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++)S.matches.push({g:gi,a:g[i],b:g[j],sa:null,sb:null})});
+ S.ko=null;S.tab=1;save();render();scrollTo(0,0)}
+
+function standings(gi){
+ const rows=S.groups[gi].map(t=>({t,j:0,v:0,n:0,d:0,pts:0,bp:0,bc:0}));
+ S.matches.filter(m=>m.g===gi&&m.sa!=null&&m.sb!=null).forEach(m=>{
+  const A=rows.find(r=>r.t===m.a),B=rows.find(r=>r.t===m.b);
+  A.j++;B.j++;A.bp+=m.sa;A.bc+=m.sb;B.bp+=m.sb;B.bc+=m.sa;
+  if(m.sa>m.sb){A.v++;A.pts+=3;B.d++}else if(m.sa<m.sb){B.v++;B.pts+=3;A.d++}else{A.n++;B.n++;A.pts++;B.pts++}});
+ return rows.sort((x,y)=>y.pts-x.pts||(y.bp-y.bc)-(x.bp-x.bc)||y.bp-x.bp);
+}
+const qualPerPool=()=>S.pools===1?Math.min(4,S.teams.length):2;
+function setScore(i,side,v){S.matches[i][side]=num(v);S.ko=null;save();render()}
+function setKo(r,i,side,v){S.ko[r][i][side]=num(v);save();render()}
+
+function seeds(n){let s=[1];while(s.length<n){const m=s.length*2+1;s=s.flatMap(x=>[x,m-x])}return s}
+function startKo(){
+ const q=qualPerPool(),pick=[];
+ const ranks=S.groups.map((_,g)=>standings(g));
+ for(let r=0;r<q;r++){const lvl=ranks.map(x=>x[r]).filter(Boolean);
+  lvl.sort((x,y)=>y.pts-x.pts||(y.bp-y.bc)-(x.bp-x.bc)||y.bp-x.bp);pick.push(...lvl.map(x=>x.t))}
+ S.koSeeds=pick;let N=1;while(N<pick.length)N*=2;
+ S.ko=[];for(let r=0,c=N/2;c>=1;r++,c/=2)S.ko.push(Array.from({length:c},()=>({sa:null,sb:null})));
+ S.tab=2;save();render();scrollTo(0,0)}
+
+function koRounds(){
+ const q=S.koSeeds,N=S.ko[0].length*2,sd=seeds(N),rounds=[];
+ let cur=[];for(let i=0;i<N;i+=2)cur.push({a:sd[i]<=q.length?q[sd[i]-1]:null,b:sd[i+1]<=q.length?q[sd[i+1]-1]:null});
+ S.ko.forEach((rd,r)=>{
+  cur.forEach((m,i)=>{const s=rd[i];m.sa=s.sa;m.sb=s.sb;
+   if(m.a==null||m.b==null){m.bye=true;m.win=m.a!=null?m.a:m.b}
+   else if(s.sa!=null&&s.sb!=null&&s.sa!==s.sb)m.win=s.sa>s.sb?m.a:m.b});
+  rounds.push(cur);
+  const nx=[];for(let i=0;i<cur.length;i+=2)nx.push({a:cur[i].win??null,b:cur[i+1].win??null,wait:true});
+  cur=nx});
+ return rounds;
+}
+const koName=(n,c)=>n===1?"Finale":n===2?"Demi-finales":n===4?"Quarts de finale":"Tour de "+n*2;
+
+function viewPlayers(){
+ const n=S.players.length,tm=Math.floor(n/S.size);
+ return `<h1><span class="star">✦</span> Baby-foot</h1><p class="sub">Ajoute les joueurs, on tire les équipes au hasard.</p>
+ <div class="card"><div class="row"><input type="text" id="nm" placeholder="Prénom du joueur" autocomplete="off" onkeydown="if(event.key==='Enter')addPlayer()"><button class="gold" onclick="addPlayer()">Ajouter</button></div>
+ <div class="chips">${S.players.map((p,i)=>`<div class="chip"><b>${esc(p)}</b><button onclick="delPlayer(${i})" aria-label="Retirer ${esc(p)}">×</button></div>`).join("")||'<span class="hint">Aucun joueur pour l’instant.</span>'}</div></div>
+ <label class="t">Format</label>
+ <div class="seg"><button class="${S.size===2?"on":""}" onclick="setSize(2)">2 contre 2</button><button class="${S.size===1?"on":""}" onclick="setSize(1)">1 contre 1</button></div>
+ <label class="t">Nombre de poules</label>
+ <div class="seg">${[1,2,3,4].map(k=>`<button class="${S.pools===k?"on":""}" onclick="setPools(${k})">${k}</button>`).join("")}</div>
+ <p class="hint">${n} joueur${n>1?"s":""} → ${tm} équipe${tm>1?"s":""}${n%S.size&&tm?" (le joueur en trop rejoint une équipe)":""}.</p>
+ <button class="gold big" ${tm<2?"disabled":""} onclick="${S.teams.length&&!confirm2()?"":"draw()"}">Tirer les équipes et les poules</button>`;
+}
+function confirm2(){return confirm("Un tournoi est déjà en cours. Le remplacer par un nouveau tirage ?")}
+
+function viewPools(){
+ if(!S.teams.length)return `<h1>Poules</h1><p class="sub">Fais d’abord le tirage dans l’onglet Joueurs.</p>`;
+ const q=qualPerPool();let h=`<h1>Poules</h1><p class="sub">Victoire 3 pts, nul 1 pt. Les ${q} premiers de chaque poule se qualifient.</p>`;
+ S.groups.forEach((g,gi)=>{
+  const st=standings(gi);
+  h+=`<h2>Poule ${String.fromCharCode(65+gi)}</h2><div class="card">${g.map(t=>`<div class="team"><b>${esc(tn(t))}</b></div>`).join("")}</div>
+  <div class="card"><table><tr><th>Équipe</th><th>J</th><th>V</th><th>Diff</th><th>Pts</th></tr>${st.map((r,i)=>`<tr class="${i<q?"q":""}"><td>${esc(tn(r.t))}</td><td>${r.j}</td><td>${r.v}</td><td>${r.bp-r.bc>0?"+":""}${r.bp-r.bc}</td><td><b>${r.pts}</b></td></tr>`).join("")}</table></div>
+  <div class="card">${S.matches.map((m,i)=>m.g!==gi?"":`<div class="m"><div class="a ${m.sa>m.sb&&m.sb!=null?"w":""}">${esc(tn(m.a))}</div><input type="number" inputmode="numeric" min="0" value="${m.sa??""}" onchange="setScore(${i},'sa',this.value)" aria-label="Score ${esc(tn(m.a))}"><span style="text-align:center">–</span><input type="number" inputmode="numeric" min="0" value="${m.sb??""}" onchange="setScore(${i},'sb',this.value)" aria-label="Score ${esc(tn(m.b))}"><div class="b ${m.sb>m.sa&&m.sa!=null?"w":""}">${esc(tn(m.b))}</div></div>`).join("")}</div>`});
+ const done=S.matches.every(m=>m.sa!=null&&m.sb!=null);
+ h+=`<button class="gold big" ${done?"":"disabled"} onclick="startKo()">Lancer la phase finale</button>${done?"":'<p class="hint">Entre tous les scores pour passer à la phase finale.</p>'}`;
+ return h;
+}
+
+function viewKo(){
+ if(!S.ko)return `<h1>Phase finale</h1><p class="sub">Elle se débloque quand tous les matchs de poule sont joués.</p>`;
+ const R=koRounds(),last=R[R.length-1][0];
+ let h=`<h1>Phase finale</h1><p class="sub">Les têtes de série sont classées selon les résultats des poules.</p>`;
+ if(last.win!=null)h+=`<div class="card champ"><div class="star">✦</div><p class="sub" style="margin:4px 0 0">Champions</p><h2>${esc(tn(last.win))}</h2></div>`;
+ R.forEach((rd,r)=>{
+  h+=`<div class="rd">${koName(rd.length)}</div><div class="card">${rd.map((m,i)=>{
+   if(m.bye)return m.win==null?"":`<div class="m" style="grid-template-columns:1fr"><div>${esc(tn(m.win))} <span class="hint">qualifié d’office</span></div></div>`;
+   const ok=m.a!=null&&m.b!=null;
+   if(!ok)return `<div class="m" style="grid-template-columns:1fr;color:var(--mu)">${m.a!=null?esc(tn(m.a)):"À déterminer"} contre ${m.b!=null?esc(tn(m.b)):"À déterminer"}</div>`;
+   return `<div class="m"><div class="a ${m.win===m.a?"w":""}">${esc(tn(m.a))}</div><input type="number" inputmode="numeric" min="0" value="${m.sa??""}" onchange="setKo(${r},${i},'sa',this.value)"><span style="text-align:center">–</span><input type="number" inputmode="numeric" min="0" value="${m.sb??""}" onchange="setKo(${r},${i},'sb',this.value)"><div class="b ${m.win===m.b?"w":""}">${esc(tn(m.b))}</div></div>`}).join("")}</div>`});
+ h+=`<p class="hint">Pas de match nul en phase finale : le score doit désigner un vainqueur.</p>`;
+ return h;
+}
+
+const STY=[{id:"apple",n:"Apple",d:"Clair ou sombre selon ton téléphone",p:"linear-gradient(135deg,#f5f5f7 50%,#1c1c1e 50%)"},{id:"noiror",n:"Noir et or",d:"Fond noir, accents dorés",p:"linear-gradient(135deg,#000 50%,#d4af57 50%)"},{id:"serre",n:"Serre",d:"Verre dépoli, titres élégants",p:"linear-gradient(160deg,#dbe6d6,#f3eee2)"},{id:"verre",n:"Verre sombre",d:"Transparences sur fond nuit",p:"linear-gradient(160deg,#0a0e1a,#16213a,#8fd3ff)"},{id:"cosmique",n:"Violet cosmique",d:"Halos violets et bleus",p:"radial-gradient(circle at 20% 10%,#7a3fd1,#10062a 70%)"},{id:"nuit",n:"Nuit illustrée",d:"Ciel étoilé et lune",p:"radial-gradient(circle at 80% 20%,#ffe9a8 0 6px,transparent 7px),linear-gradient(180deg,#070d26,#1d2f63)"},{id:"aurora",n:"Aurora",d:"Dégradés violet-bleu animés",p:"linear-gradient(120deg,#2a2b8f,#35c2ff,#7c6cff)"}];
+const ink=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150?"#000":"#fff"};
+function applyStyle(){const d=document.documentElement,s=d.style;d.dataset.style=S.style||"apple";
+ if(S.accent){s.setProperty("--gold",S.accent);s.setProperty("--btn",S.accent);s.setProperty("--onGold",ink(S.accent))}
+ else["--gold","--btn","--onGold"].forEach(k=>s.removeProperty(k))}
+function setStyle(id){S.style=id;save();render()}
+function setAccent(c,r){S.accent=c;save();applyStyle();if(r)render()}
+function viewStyle(){
+ return `<h1>Style</h1><p class="sub">Choisis l’ambiance de l’application.</p>${STY.map(s=>`<button class="sty ${S.style===s.id?"on":""}" onclick="setStyle('${s.id}')"><i style="background:${s.p}"></i><div><b>${s.n}</b><span>${s.d}</span></div></button>`).join("")}
+ <h2>Couleur d’accent</h2><div class="card"><div class="sw">${["#d4af57","#b8923a","#ff6b8a","#ff9f43","#5f7a4f","#35c2ff","#8c7cff","#f5f5f7"].map(c=>`<button style="background:${c}" onclick="setAccent('${c}',true)" aria-label="Accent ${c}"></button>`).join("")}<input type="color" value="${S.accent||"#d4af57"}" oninput="setAccent(this.value,false)" aria-label="Couleur personnalisée"></div>
+ <button style="margin-top:12px" onclick="setAccent(null,true)">Revenir à la couleur du style</button></div>`}
+function render(){
+ applyStyle();
+ const v=[viewPlayers,viewPools,viewKo,viewStyle][S.tab]();
+ document.getElementById("app").innerHTML=v+`<button class="link" style="margin-top:22px" onclick="reset()">Tout effacer</button>`;
+ document.getElementById("nav").innerHTML=["Joueurs","Poules","Finale","Style"].map((t,i)=>`<button class="${S.tab===i?"on":""}" onclick="S.tab=${i};save();render();scrollTo(0,0)">${t}</button>`).join("");
+}
+function reset(){if(!confirm("Effacer les joueurs et le tournoi ?"))return;S=Object.assign(S,{tab:0,players:[],size:2,pools:2,teams:[],groups:[],matches:[],ko:null,koSeeds:[]});save();render()}
+render();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
